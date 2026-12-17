@@ -29,3 +29,19 @@ dan menjalankan lima subagent di `.claude/agents/` (lewat Agent tool):
 
 ## Catatan
 Folder `bestari/` dan `main.py` adalah versi mandiri (Python + Claude API) yang opsional; tidak dipakai di alur sesi ini.
+
+## Sesi terpisah per agen (agen-ke-agen antar sesi)
+Setiap agen juga punya sesi Claude Code sendiri. Sesi-sesi ini saling berkirim pesan dengan `send_message`,
+dan masing-masing menyimpan hasil kerjanya di `sessions/<kode-agen>/`.
+
+| Agen | session_id |
+|---|---|
+| Koordinator (sesi utama pemilik) | `session_01EUB9pDCZQWoZ7ZKt6aQiKd` |
+| Atha — Riset Konten | `session_01EUB9pCjFqjcvipNQt6xrUc` |
+| Lina — Copywriting | `session_01EUB9pCbmPi3NRRSbm516PM` |
+| Najah — Desain Grafis | `session_01EUB9pApmvDMqrjEdB9XFYa` |
+| Hema — Posting | `session_01EUB9pEfRDPyHSWsXwDVDqQ` |
+| Sukron — Analisa Konten | `session_01EUB9pE7N96YrJ9zxmUcC9j` |
+
+Koordinator meneruskan perintah pemilik ke sesi agen yang tepat; agen saling oper pekerjaan dan melapor balik ke koordinator.
+Transkrip sesi gabungan disimpan di `sessions/tim/`.
